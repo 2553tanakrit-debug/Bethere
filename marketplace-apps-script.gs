@@ -118,6 +118,33 @@ function getPendingMarketplaceItems(adminPin) {
   return JSON.stringify(items);
 }
 
+function getAllMarketplaceItemsForAdmin(adminPin) {
+  verifyMarketplaceAdminPin(adminPin);
+  return JSON.stringify(readAllMarketplaceItems());
+}
+
+function deleteMarketplaceItem(id, adminPin) {
+  verifyMarketplaceAdminPin(adminPin);
+
+  const sheet = getMarketplaceSheet();
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) throw new Error('ไม่พบรายการสินค้า');
+
+  const ids = sheet.getRange(2, 1, lastRow - 1, 1).getDisplayValues();
+  const rowIndex = ids.findIndex(function (row) {
+    return row[0] === String(id);
+  });
+  if (rowIndex < 0) throw new Error('ไม่พบรายการสินค้านี้');
+
+  const rowNumber = rowIndex + 2;
+  const imageUrl = sheet.getRange(rowNumber, 7).getDisplayValue();
+  sheet.deleteRow(rowNumber);
+
+  deleteMarketplaceImage(imageUrl);
+  PropertiesService.getScriptProperties().deleteProperty('MARKETPLACE_SUBMIT_ERROR_' + id);
+  return { status: 'success' };
+}
+
 function setMarketplaceItemStatus(id, status, adminPin) {
   verifyMarketplaceAdminPin(adminPin);
   if (status !== 'approved' && status !== 'rejected') {
@@ -201,6 +228,18 @@ function saveMarketplaceImage(dataUrl, itemId) {
   const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
   return 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w1200';
+}
+
+function deleteMarketplaceImage(imageUrl) {
+  if (!imageUrl) return;
+  const match = String(imageUrl).match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (!match) return;
+  try {
+    const file = DriveApp.getFileById(match[1]);
+    file.setTrashed(true);
+  } catch (error) {
+    Logger.log('Unable to trash marketplace image: ' + error.toString());
+  }
 }
 
 function outputResponse(data, callback) {

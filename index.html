@@ -14,7 +14,7 @@
   <!-- ฟอนต์ภาษาไทยสไตล์โมเดิร์น: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Math&family=Noto+Sans+Symbols+2&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -56,7 +56,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- สไตล์ชีตเฉพาะฉบับภาษาไทย -->
-  <link rel="stylesheet" href="style.css?v=20261119-1" />
+  <link rel="stylesheet" href="style.css?v=20261208-11" />
 </head>
 <body class="bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#0D4D32] selection:text-white">
 
@@ -68,23 +68,27 @@
       <div class="flex items-center justify-between h-14 sm:h-16">
         
         <!-- โลโก้และชื่อสภานักเรียน -->
-        <a href="#home" class="flex items-center gap-2.5 group">
-          <div class="w-14 h-14 rounded-full overflow-hidden bg-emerald-900 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform duration-200">
-            <img src="images/logo.png" alt="โลโก้ BETHERE" class="w-full h-full object-cover">
-          </div>
-          <div class="flex flex-col">
-            <div class="flex items-center gap-1.5 leading-none">
-              <span class="text-sm sm:text-base font-extrabold tracking-tight text-[#1D1D1F]">BETHERE</span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">2569</span>
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="music-toggle" class="music-toggle shrink-0" aria-label="เล่นเพลง" aria-pressed="false" title="เล่นเพลง">
+            <span class="music-disc" aria-hidden="true"><span class="music-disc-hole"></span></span>
+          </button>
+          <a href="#home" class="flex items-center gap-2.5 group min-w-0">
+            <div class="w-10 h-10 sm:w-14 sm:h-14 shrink-0 rounded-full overflow-hidden bg-emerald-900 text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform duration-200">
+              <img src="images/logo.png" alt="โลโก้ BETHERE" class="w-full h-full object-cover">
             </div>
-            <span class="text-[10px] font-medium text-[#86868B] tracking-wide mt-0.5">สภานักเรียน โรงเรียน อบจ.กระบี่</span>
-          </div>
-        </a>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-1.5 leading-none">
+                <span class="text-sm sm:text-base font-extrabold tracking-tight text-[#1D1D1F]">BETHERE</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">2569</span>
+              </div>
+              <span class="brand-subtitle text-[10px] font-medium text-[#86868B] tracking-wide mt-0.5">สภานักเรียน โรงเรียน อบจ.กระบี่</span>
+            </div>
+          </a>
+        </div>
 
         <!-- เมนูหลักบนเดสก์ท็อป -->
         <nav class="hidden md:flex items-center gap-1 sm:gap-2 text-[13px] font-medium text-[#1D1D1F]/80">
           <a href="#home" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">หน้าแรก</a>
-          <a href="#vision" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">วิสัยทัศน์</a>
           <a href="#initiatives" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">โครงการ</a>
           <a href="#board" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">กรรมการสภา</a>
           <a href="#marketplace" class="px-3 py-1.5 rounded-full text-emerald-900 font-bold hover:bg-emerald-50 transition-colors flex items-center gap-1">
@@ -94,6 +98,10 @@
           <a href="#suggestion" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">ส่งเรื่องถึงสภา</a>
           <a href="#news" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">ข่าวสาร</a>
           <a href="#calendar" class="px-3 py-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-black/[0.04] transition-colors">ปฏิทิน</a>
+          <button type="button" class="cat-toggle inline-flex items-center justify-center p-2 rounded-full hover:bg-black/[0.05] transition-colors" aria-label="เล่นกับแมว" aria-pressed="false" title="เล่นกับแมว">
+            <i data-lucide="cat" class="w-4 h-4"></i>
+            <span class="sr-only">เล่นกับแมว</span>
+          </button>
         </nav>
 
         <!-- ปุ่มกดหลักมุมขวา (Apple Pill CTA) -->
@@ -103,7 +111,7 @@
             class="apple-btn-primary px-4 py-2 sm:px-5 sm:py-2 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow-sm"
           >
             <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-            <span>ส่งเสียงถึงสภา</span>
+            <span class="header-cta-label">ส่งเสียงถึงสภา</span>
           </a>
 
           <!-- ปุ่มเมนูสำหรับสมาร์ตโฟน -->
@@ -123,12 +131,15 @@
     <!-- เมนูเลื่อนลงบนมือถือ -->
     <div id="mobile-nav" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-b border-black/[0.08] px-6 py-5 space-y-3">
       <a href="#home" class="mobile-nav-link block text-sm font-semibold text-[#1D1D1F] py-1.5">หน้าแรก</a>
-      <a href="#vision" class="mobile-nav-link block text-sm font-semibold text-[#1D1D1F] py-1.5">วิสัยทัศน์ & พันธกิจ</a>
       <a href="#initiatives" class="mobile-nav-link block text-sm font-semibold text-[#1D1D1F] py-1.5">โครงการเพื่อเพื่อนนักเรียน</a>
       <a href="#board" class="mobile-nav-link block text-sm font-semibold text-[#1D1D1F] py-1.5">ทำความรู้จักคณะกรรมการสภา</a>
       <a href="#marketplace" class="mobile-nav-link block text-sm font-semibold text-emerald-900 py-1.5">ตลาดนัดนักเรียน</a>
       <a href="#news" class="mobile-nav-link block text-sm font-semibold text-[#1D1D1F] py-1.5">ข่าวประชาสัมพันธ์</a>
       <a href="#calendar" class="mobile-nav-link block text-sm font-semibold text-[#1D1D1F] py-1.5">ปฏิทินกิจกรรมโรงเรียน</a>
+      <button type="button" class="cat-toggle mobile-nav-link flex items-center gap-2 text-sm font-semibold text-[#1D1D1F] py-1.5" aria-label="เล่นกับแมว" aria-pressed="false">
+        <i data-lucide="cat" class="w-4 h-4"></i>
+        <span>เล่นกับแมว</span>
+      </button>
       <a href="#suggestion" class="mobile-nav-link block text-sm font-semibold text-[#0D4D32] py-1.5">กล่องรับฟังเสียงนักเรียน &rarr;</a>
     </div>
   </header>
@@ -205,70 +216,6 @@
 
 
     <!-- =================================================================
-         วิสัยทัศน์และคำมั่นสัญญา (VISION & VALUES)
-    ================================================================== -->
-    <section id="vision" class="py-20 bg-white border-y border-black/[0.06]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div class="max-w-2xl mx-auto text-center mb-14">
-          <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block mb-2">คำมั่นสัญญาของเรา</span>
-          <h2 class="section-title section-title-centered text-3xl sm:text-4xl font-extrabold text-[#1D1D1F] tracking-tight">
-            เสาหลักการทำงานของสภานักเรียนบีแดร์
-          </h2>
-          <p class="text-sm sm:text-base text-[#86868B] mt-2">
-            ไม่มีระบบที่ยุ่งยาก เข้าถึงง่าย โปร่งใส และพร้อมช่วยเหลือเพื่อนนักเรียนทุกคน
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          
-          <div class="p-6 rounded-3xl bg-[#F5F5F7] border border-black/[0.04] hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-white shadow-xs flex items-center justify-center text-emerald-800 mb-4">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-bold text-[#1D1D1F] mb-1">หัวใจคือนักเรียน</h3>
-            <p class="text-xs text-[#86868B] leading-relaxed">
-              ทุกนโยบายเริ่มต้นจากการลงไปรับฟังเสียงจริงของเพื่อนนักเรียนในแต่ละห้องเรียนและชมรม
-            </p>
-          </div>
-
-          <div class="p-6 rounded-3xl bg-[#F5F5F7] border border-black/[0.04] hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-white shadow-xs flex items-center justify-center text-emerald-800 mb-4">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-bold text-[#1D1D1F] mb-1">โปร่งใส ตรวจสอบได้</h3>
-            <p class="text-xs text-[#86868B] leading-relaxed">
-              เปิดเผยรายงานการประชุม วาระการดำเนินงาน และงบประมาณกิจกรรมอย่างตรงไปตรงมา
-            </p>
-          </div>
-
-          <div class="p-6 rounded-3xl bg-[#F5F5F7] border border-black/[0.04] hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-white shadow-xs flex items-center justify-center text-emerald-800 mb-4">
-              <i data-lucide="heart" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-bold text-[#1D1D1F] mb-1">พื้นที่ปลอดภัยสำหรับทุกคน</h3>
-            <p class="text-xs text-[#86868B] leading-relaxed">
-              ใส่ใจสุขภาพใจของเพื่อนนักเรียน ร้องเรียนได้อย่างเป็นความลับ และไม่ทนต่อการกลั่นแกล้ง
-            </p>
-          </div>
-
-          <div class="p-6 rounded-3xl bg-[#F5F5F7] border border-black/[0.04] hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-2xl bg-white shadow-xs flex items-center justify-center text-emerald-800 mb-4">
-              <i data-lucide="zap" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-bold text-[#1D1D1F] mb-1">ลงมือทำทันที</h3>
-            <p class="text-xs text-[#86868B] leading-relaxed">
-              ประสานตรงกับคณะผู้บริหารและฝ่ายอาคารสถานที่ เพื่อแก้ไขปัญหาอย่างรวดเร็วฉับไว
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- =================================================================
          โครงการเพื่อนักเรียน (ENGINEERED FOR STUDENT LIFE - BENTO GRID)
     ================================================================== -->
     <section id="initiatives" class="py-20 sm:py-28">
@@ -297,14 +244,14 @@
                 <i data-lucide="book-open" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-1">ด้านวิชาการ & เตรียมสอบ</span>
-              <h3 class="text-2xl font-bold text-[#1D1D1F]">นโยบาย 1 336</h3>
+              <h3 class="policy-title policy-title-special text-2xl font-bold text-[#1D1D1F]">𝓑e 𝓣here, 𝓑e 𝓞pportunity . ݁⋆ ۶ৎ ݁˖݁ ⸝⸝</h3>
               <p class="text-sm text-[#86868B] mt-2 leading-relaxed">
-                คำอธิบาย นโยบาย 1
+               Be There ช่วยหาค่าย เพราะเราอยากให้ทุกคนได้ลองค้นหาสิ่งที่ตัวเองชอบ บีแดร์จึงพร้อมรวบรวมข่าวสารค่าย กิจกรรม และ Open House จากมหาวิทยาลัยต่าง ๆ มาไว้ให้ทุกคน เพื่อค้นพบประสบการณ์และได้ค้นหาตนเอง !
               </p>
             </div>
             <div class="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium">
-              <span class="text-[#86868B]">ซ้ายล่าง นโยบายที่ 1</span>
-              <span class="text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-full">ขวาล่างของ นโยบายที่ 1</span>
+              <span class="text-[#86868B]">เพื่อทุกการเรียนรู้ และเพื่ออนาคตของทุกคน!!</span>
+              <span class="text-emerald-800 font-bold bg-emerald-50 px-2.5 py-1 rounded-full">จะได้ไม่พลาดข้อมูลข่าวสารต่างๆ!</span>
             </div>
           </div>
 
@@ -315,14 +262,14 @@
                 <i data-lucide="leaf" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-1">สิ่งแวดล้อมและความยั่งยืน</span>
-              <h3 class="text-xl font-bold text-[#1D1D1F]">นโยบายที่ 2</h3>
+              <h3 class="policy-title text-xl font-bold text-[#1D1D1F]">𝓡eset the space  ⊹ ࣪ ˖ </h3>
               <p class="text-sm text-[#86868B] mt-2 leading-relaxed">
-                คำอธิบาย นโยบาย 2
+                เพราะเราเข้าใจว่าเวลาของทุกคนมีจำกัด แต่คะแนนจิตอาสาก็สำคัญ บีแดร์ขอเสนอนโยบายเปิดรับสมัครจิตอาสาเพื่อช่วยทำความสะอาดและจัดเก็บสถานที่ภายในโรงเรียนหลังจบกิจกรรม เปิดโอกาสให้ทุกคนได้ทำประโยชน์เพื่อส่วนรวม พร้อมเก็บคะแนนจิตอาสาไปด้วยกัน !
               </p>
             </div>
             <div class="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium">
-              <span class="text-[#86868B]">ซ้ายล่าง นโยบายที่ 2</span>
-              <span class="text-amber-800 font-bold bg-amber-50 px-2.5 py-1 rounded-full">ขวาล่างของ นโยบายที่ 2</span>
+              <span class="text-[#86868B]">เพื่อจิตสาธารณะของทุกคน!!</span>
+              <span class="text-amber-800 font-bold bg-amber-50 px-2.5 py-1 rounded-full">เพื่อโรงเรียนที่น่าอยู่ยิ่งขึ้น</span>
             </div>
           </div>
 
@@ -333,14 +280,14 @@
                 <i data-lucide="mic" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold text-blue-800 uppercase tracking-wider block mb-1">เวทีเปิดรับฟังเสียง</span>
-              <h3 class="text-xl font-bold text-[#1D1D1F]">นโยบายที่ 3</h3>
+              <h3 class="policy-title text-xl font-bold text-[#1D1D1F]">𝓐ll about 𝑺𝒑𝒐𝒓𝒕 ⚡︎˖ ࣪ </h3>
               <p class="text-sm text-[#86868B] mt-2 leading-relaxed">
-                คำอธิบาย นโยบาย 3
+                พราะเราอยากให้กีฬาสีเป็นช่วงเวลาที่ทุกคนได้สนุกและมีส่วนร่วมไปด้วยกัน Be There จึงอยากเสนอให้มีการเพิ่มประเภทกีฬาและกิจกรรมที่หลากหลายมากขึ้น หรือเกมการแข่งขันรูปแบบต่าง ๆ เพื่อเปิดโอกาสให้นักเรียนทุกคนได้ลองทำสิ่งใหม่ ๆ ค้นหากิจกรรมที่ตัวเองชื่นชอบ และสร้างความทรงจำดี ๆ ร่วมกัน เพราะกีฬาสีไม่ได้มีแค่การแข่งขัน แต่ยังเป็นช่วงเวลาแห่งความสนุกที่ทุกคนสามารถเป็นส่วนหนึ่งได้
               </p>
             </div>
             <div class="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium">
-              <span class="text-[#86868B]">ซ้ายล่างของ นโยบายที่ 3</span>
-              <span class="text-blue-800 font-bold bg-blue-50 px-2.5 py-1 rounded-full">ขวาล่างของ นโยบายที่ 3</span>
+              <span class="text-[#86868B]">เพื่อสุขภาพของทุกคน!!</span>
+              <span class="text-blue-800 font-bold bg-blue-50 px-2.5 py-1 rounded-full">เพราะทุกคนไม่ได้เก่งเพียงสิ่งเดียว</span>
             </div>
           </div>
 
@@ -351,14 +298,14 @@
                 <i data-lucide="smile" class="w-6 h-6"></i>
               </div>
               <span class="text-xs font-bold text-purple-800 uppercase tracking-wider block mb-1">สุขภาพจิต & เพื่อนรับฟัง</span>
-              <h3 class="text-2xl font-bold text-[#1D1D1F]">นโยบายที่ 4</h3>
+              <h3 class="policy-title text-2xl font-bold text-[#1D1D1F]">It’s ok to 𝓯eel , 𝒲e’ll 𝓑e 𝓣here</h3>
               <p class="text-sm text-[#86868B] mt-2 leading-relaxed">
-                คำอธิบาย นโยบาย 4
+                บีแดร์พร้อมรับฟังทุกปัญหา และเป็นพื้นที่ปลอดภัยสำหรับทุกคน ผ่านช่องทางออนไลน์ที่เปิดโอกาสให้ทุกคนได้พูดคุยและแบ่งปันเรื่องราวโดยไม่ต้องกลัวถูกตัดสิน พร้อมระบบติดตามสถานะคำร้องเรียน เพื่อให้ทุกคนมั่นใจว่าทุกเสียงที่ส่งมาจะได้รับการใส่ใจ และทุกปัญหาจะไม่ถูกปล่อยผ่าน
               </p>
             </div>
             <div class="pt-6 mt-6 border-t border-black/[0.06] flex items-center justify-between text-xs font-medium">
-              <span class="text-[#86868B]">ซ้ายล่างของ นโยบายที่ 4</span>
-              <span class="text-purple-800 font-bold bg-purple-50 px-2.5 py-1 rounded-full">ขวาล่างของ นโยบายที่ 4</span>
+              <span class="text-[#86868B]">เพราะทุกคนมีคุณค่า</span>
+              <span class="text-purple-800 font-bold bg-purple-50 px-2.5 py-1 rounded-full">พวกเราใส่ใจคุณเสมอ</span>
             </div>
           </div>
 
@@ -846,7 +793,6 @@
         <div>
           <h4 class="font-bold text-[#1D1D1F] mb-3">หน้าหลัก</h4>
           <ul class="space-y-2">
-            <li><a href="#vision" class="hover:text-[#1D1D1F]">วิสัยทัศน์สภา</a></li>
             <li><a href="#initiatives" class="hover:text-[#1D1D1F]">โครงการเพื่อนักเรียน</a></li>
             <li><a href="#board" class="hover:text-[#1D1D1F]">คณะกรรมการสภา</a></li>
             <li><a href="#news" class="hover:text-[#1D1D1F]">ข่าวประชาสัมพันธ์</a></li>
@@ -894,7 +840,42 @@
   </footer>
 
   <!-- สคริปต์การทำงาน -->
-  <script src="app.js?v=20261119-1"></script>
+  <div id="cat-companion" class="cat-companion" hidden>
+    <svg class="cat-figure" viewBox="0 0 180 130" role="presentation">
+      <g class="cat-pose-sit">
+        <path class="cat-tail cat-sit-tail" d="M59 100 C32 110 22 96 31 84 C37 76 49 80 48 88" />
+        <path class="cat-sit-body" d="M51 125 C46 99 51 79 64 71 C74 64 84 66 91 73 C100 66 110 69 118 78 C126 91 129 108 126 125 L51 125 Z" />
+        <path class="cat-sit-belly" d="M76 82 Q91 75 106 84 Q116 98 113 120 L73 120 Q69 96 76 82 Z" />
+        <path class="cat-collar cat-sit-collar" d="M77 90 Q100 108 127 90" />
+        <circle class="cat-bell" cx="102" cy="111" r="3.5" />
+        <g class="cat-pet-head">
+          <path class="cat-sit-head" d="M64 57 L68 25 L88 41 C97 37 108 38 117 42 L137 26 L138 59 C147 73 140 89 128 96 C113 105 89 101 75 91 C66 83 61 70 64 57 Z" />
+          <path class="cat-inner-ear" d="M73 36 L75 30 L84 41 Z M124 41 L133 31 L132 48 Z" />
+          <path class="cat-whiskers" d="M81 69 L66 65 M81 74 L65 76 M119 69 L134 65 M119 74 L135 76" />
+          <path class="cat-closed-eyes" d="M83 61 Q88 67 93 61 M107 61 Q112 67 117 61" />
+          <path class="cat-smile" d="M100 68 Q97 73 93 71 M100 68 Q103 73 107 71" />
+          <path class="cat-nose" d="M97 65 Q100 62 103 65 L100 68 Z" />
+          <circle class="cat-cheek" cx="82" cy="71" r="4" />
+          <circle class="cat-cheek" cx="119" cy="71" r="4" />
+          <path class="cat-heart" d="M145 23 C141 17 133 20 138 27 L145 33 L152 27 C157 20 149 17 145 23 Z" />
+          <path class="cat-sparkle" d="M48 54 L51 60 L57 63 L51 65 L48 71 L46 65 L40 63 L46 60 Z" />
+        </g>
+        <g class="cat-grooming-paw">
+          <path class="cat-groom-arm-outline" d="M115 89 Q122 77 111 67" />
+          <path class="cat-groom-arm" d="M115 89 Q122 77 111 67" />
+          <ellipse class="cat-groom-paw" cx="111" cy="65" rx="6" ry="7" />
+          <path class="cat-paw-toes" d="M108 62 L109 65 M112 61 L112 64 M115 63 L114 66" />
+          <ellipse class="cat-tongue" cx="105" cy="73" rx="2.3" ry="4" />
+        </g>
+        <path class="cat-sit-leg" d="M56 122 Q68 117 78 126 M108 126 Q119 117 127 122" />
+      </g>
+    </svg>
+    <button type="button" id="cat-pet-target" class="cat-pet-target" aria-label="ลูบหัวแมว" title="ลูบหัวแมว"></button>
+  </div>
+  <div id="cat-message" class="cat-message" role="status" aria-live="polite" hidden>bethere</div>
+  <audio id="site-music" src="audio/Be.mp3" loop preload="none"></audio>
+  <span id="music-status" class="sr-only" aria-live="polite">เพลงหยุดอยู่</span>
+  <script src="app.js?v=20261208-6"></script>
   <script src="marketplace.js?v=20261112-3"></script>
 </body>
 </html>

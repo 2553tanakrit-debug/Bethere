@@ -52,6 +52,448 @@ section[id] {
   transform: translateX(-50%);
 }
 
+.music-toggle {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.music-disc {
+  position: relative;
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(13, 77, 50, 0.24);
+  border-radius: 50%;
+  background: conic-gradient(from 25deg, #F8FAFC, #DCE7E3, #C6E8D8, #FEF3C7, #D8E2E9, #F8FAFC);
+  box-shadow: 0 2px 6px rgba(13, 77, 50, 0.18), inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+  transition: transform 180ms ease;
+}
+
+.music-disc-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1px solid rgba(13, 77, 50, 0.25);
+  border-radius: 50%;
+  background: radial-gradient(circle, #64748B 0 1px, #F8FAFC 1.5px);
+  transform: translate(-50%, -50%);
+}
+
+.music-toggle:hover .music-disc {
+  transform: scale(1.08);
+}
+
+.music-toggle.is-playing .music-disc {
+  animation: music-disc-spin 3s linear infinite;
+}
+
+.cat-companion,
+.cat-message {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.cat-companion[hidden],
+.cat-message[hidden] {
+  display: none;
+}
+
+.cat-toggle[aria-pressed="true"] {
+  color: var(--emerald-apple);
+  background-color: #F2F9F5;
+}
+
+.cat-companion {
+  bottom: 0.25rem;
+  left: calc(50vw - 4.25rem);
+  width: 8.5rem;
+  height: 6.1rem;
+}
+
+.cat-companion::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -18%;
+  bottom: -3%;
+  left: -18%;
+  height: 42%;
+  background:
+    radial-gradient(circle at 14% 68%, rgba(199, 212, 215, 0.75) 0 10%, transparent 31%),
+    radial-gradient(circle at 34% 48%, rgba(228, 235, 236, 0.92) 0 13%, transparent 34%),
+    radial-gradient(circle at 56% 70%, rgba(193, 208, 211, 0.72) 0 12%, transparent 33%),
+    radial-gradient(circle at 77% 49%, rgba(228, 235, 236, 0.92) 0 12%, transparent 34%),
+    radial-gradient(circle at 94% 67%, rgba(199, 212, 215, 0.75) 0 10%, transparent 31%);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.55, 0.7) translateY(8px);
+}
+
+.cat-companion.is-appearing::before {
+  animation: cat-pop-mist 850ms ease-out both;
+}
+
+.cat-companion.is-petted {
+  filter: drop-shadow(0 4px 8px rgba(233, 153, 173, 0.3));
+}
+
+.cat-figure {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cat-sit-body,
+.cat-sit-head {
+  fill: #FFFFFF;
+  stroke: #CBD5D8;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.cat-pet-head {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: translateY(-5px);
+}
+
+.cat-companion.is-petted .cat-pet-head {
+  animation: cat-head-nuzzle 850ms ease-in-out;
+}
+
+.cat-pet-target {
+  position: absolute;
+  z-index: 2;
+  top: 10%;
+  left: 33%;
+  width: 49%;
+  height: 66%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.cat-pet-target:focus-visible {
+  outline: 2px solid #E99BAD;
+  outline-offset: 2px;
+}
+
+.cat-sit-belly {
+  fill: #F8FAFC;
+}
+
+.cat-tail {
+  fill: none;
+  stroke: #CBD5D8;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+}
+
+.cat-sit-tail {
+  animation: cat-sit-tail 1.3s ease-in-out infinite alternate;
+  transform-origin: 100% 60%;
+}
+
+.cat-inner-ear {
+  fill: #F4B6C7;
+}
+
+.cat-closed-eyes {
+  fill: none;
+  stroke: #526170;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+
+.cat-nose {
+  fill: #E99BAD;
+  stroke: #D88398;
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.cat-whiskers {
+  fill: none;
+  stroke: #A7B1B8;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.cat-smile {
+  fill: none;
+  stroke: #64748B;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.cat-cheek {
+  fill: #F7B9C9;
+  opacity: 0.72;
+}
+
+.cat-heart {
+  fill: #F3A9BF;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cat-sparkle {
+  fill: #E7C675;
+}
+
+.cat-companion.is-petted .cat-heart {
+  animation: cat-heart-beat 450ms ease-in-out 2 alternate;
+}
+
+.cat-companion.is-petted::after {
+  content: "♡";
+  position: absolute;
+  top: -0.5rem;
+  right: 0.5rem;
+  color: #F3A9BF;
+  font-size: 1.5rem;
+  font-weight: 700;
+  animation: cat-pet-heart 850ms ease-out both;
+}
+
+.cat-collar {
+  fill: none;
+  stroke: #2A8058;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.cat-sit-collar {
+  stroke-width: 4.5;
+}
+
+.cat-bell {
+  fill: #E7C675;
+  stroke: #C5A059;
+  stroke-width: 1;
+}
+
+.cat-groom-arm-outline {
+  fill: none;
+  stroke: #CBD5D8;
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+
+.cat-groom-arm {
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.cat-groom-paw {
+  fill: #FFFFFF;
+  stroke: #CBD5D8;
+  stroke-width: 1.5;
+}
+
+.cat-paw-toes {
+  fill: none;
+  stroke: #E99BAD;
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.cat-tongue {
+  fill: #EE8FAB;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.cat-grooming-paw {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: cat-groom 650ms ease-in-out infinite;
+}
+
+.cat-tongue {
+  animation: cat-lick 650ms ease-in-out infinite;
+}
+
+.cat-companion.is-petted .cat-grooming-paw,
+.cat-companion.is-petted .cat-tongue {
+  animation-play-state: paused;
+}
+
+.cat-companion.is-petted .cat-tongue {
+  visibility: hidden;
+}
+
+.cat-sit-leg {
+  fill: none;
+  stroke: #D8DEE2;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.cat-message {
+  top: 50%;
+  left: 50%;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(13, 77, 50, 0.12);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  color: var(--emerald-apple);
+  font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+}
+
+.cat-message.is-visible {
+  animation: cat-message-pop 1.4s ease both;
+}
+
+@media (max-width: 400px) {
+  .brand-subtitle,
+  .header-cta-label {
+    display: none;
+  }
+
+  #main-header .apple-btn-primary {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+}
+
+@keyframes music-disc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cat-sit-tail {
+  to {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes cat-head-nuzzle {
+  0%,
+  100% {
+    transform: translateY(-5px) rotate(0);
+  }
+  35% {
+    transform: translateY(-10px) rotate(-7deg);
+  }
+  70% {
+    transform: translateY(-7px) rotate(4deg);
+  }
+}
+
+@keyframes cat-pop-mist {
+  0% {
+    filter: blur(3px);
+    opacity: 0;
+    transform: scale(0.45, 0.6) translateY(8px);
+  }
+  28% {
+    opacity: 0.9;
+  }
+  100% {
+    filter: blur(14px);
+    opacity: 0;
+    transform: scale(1.2, 1.45) translateY(-15px);
+  }
+}
+
+@keyframes cat-pet-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  40%,
+  75% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.9);
+  }
+}
+
+@keyframes cat-heart-beat {
+  to {
+    transform: scale(1.15) translateY(-2px);
+  }
+}
+
+@keyframes cat-groom {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-12deg) translateY(-2px);
+  }
+}
+
+@keyframes cat-lick {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0.5);
+  }
+  40%,
+  65% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cat-message-pop {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  18%,
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.policy-title {
+  font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.policy-title-special {
+  font-family: 'Noto Sans Math', 'Noto Sans Symbols 2', 'Plus Jakarta Sans', 'Prompt', sans-serif;
+}
+
 /* ปรับระยะห่างบรรทัดสำหรับภาษาไทยให้อ่านง่าย สบายตา */
 p, span, label, input, textarea, select {
   line-height: 1.6;
@@ -103,16 +545,6 @@ p, span, label, input, textarea, select {
   border-color: rgba(13, 77, 50, 0.2);
 }
 
-#vision .grid > div {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
-}
-
-#vision .grid > div:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 34px -4px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
-  border-color: rgba(13, 77, 50, 0.2);
-}
-
 /* การ์ดสินค้าในตลาดนัดนักเรียน (Marketplace Product Card) */
 .market-card {
   background-color: #FFFFFF;
@@ -149,6 +581,15 @@ p, span, label, input, textarea, select {
     linear-gradient(to bottom, rgba(245, 245, 247, 0.35) 0%, rgba(245, 245, 247, 0.45) 65%, #FFFFFF 100%),
     radial-gradient(circle at 50% 0%, rgba(13, 77, 50, 0.08) 0%, rgba(245, 245, 247, 0) 70%),
     url("images/background.jpg") center / cover no-repeat;
+}
+
+.scroll-fade {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.scroll-fade.is-visible {
+  opacity: 1;
 }
 
 .hero-showcase {
@@ -327,6 +768,27 @@ p, span, label, input, textarea, select {
   .silver-shine,
   .hero-typewriter {
     animation: none;
+  }
+
+  .music-disc {
+    transition: none;
+  }
+
+  .music-toggle.is-playing .music-disc {
+    animation: none;
+  }
+
+  .cat-companion::before,
+  .cat-companion *,
+  .cat-companion,
+  .cat-message.is-visible {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cat-message.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
 
   .silver-shine {

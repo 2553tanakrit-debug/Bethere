@@ -36,6 +36,134 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  const musicToggle = document.getElementById('music-toggle');
+  const siteMusic = document.getElementById('site-music');
+  const musicStatus = document.getElementById('music-status');
+  if (musicToggle && siteMusic && musicStatus) {
+    const updateMusicState = () => {
+      const isPlaying = !siteMusic.paused && !siteMusic.ended;
+      musicToggle.classList.toggle('is-playing', isPlaying);
+      musicToggle.setAttribute('aria-pressed', isPlaying.toString());
+      musicToggle.setAttribute('aria-label', isPlaying ? 'หยุดเพลง' : 'เล่นเพลง');
+      musicToggle.title = isPlaying ? 'หยุดเพลง' : 'เล่นเพลง';
+      musicStatus.textContent = isPlaying ? 'กำลังเล่นเพลง' : 'เพลงหยุดอยู่';
+    };
+
+    siteMusic.volume = 0.4;
+    musicToggle.addEventListener('click', () => {
+      if (siteMusic.paused) {
+        siteMusic.play().catch(error => {
+          updateMusicState();
+          musicStatus.textContent = 'เล่นเพลงไม่สำเร็จ กรุณาตรวจสอบไฟล์เสียง';
+          console.error('Unable to play the selected music file.', error);
+        });
+      } else {
+        siteMusic.pause();
+      }
+    });
+
+    siteMusic.addEventListener('play', updateMusicState);
+    siteMusic.addEventListener('pause', updateMusicState);
+    siteMusic.addEventListener('ended', updateMusicState);
+    siteMusic.addEventListener('error', () => {
+      updateMusicState();
+      musicStatus.textContent = 'โหลดเพลงไม่สำเร็จ กรุณาตรวจสอบไฟล์เสียง';
+      console.error('Unable to load the selected music file.', siteMusic.error);
+    });
+  }
+
+  const catToggles = document.querySelectorAll('.cat-toggle');
+  const catCompanion = document.getElementById('cat-companion');
+  const catPetTarget = document.getElementById('cat-pet-target');
+  const catMessage = document.getElementById('cat-message');
+  let catMessageTimeout;
+  let catMessageFrame;
+  let catPetTimeout;
+  let catAppearanceTimeout;
+  if (catToggles.length && catCompanion && catPetTarget && catMessage) {
+    const setCatVisible = isVisible => {
+      catToggles.forEach(toggle => {
+        toggle.setAttribute('aria-pressed', isVisible.toString());
+        toggle.setAttribute('aria-label', isVisible ? 'ซ่อนแมว' : 'เล่นกับแมว');
+        toggle.title = isVisible ? 'ซ่อนแมว' : 'เล่นกับแมว';
+      });
+
+      if (isVisible) {
+        window.clearTimeout(catMessageTimeout);
+        window.cancelAnimationFrame(catMessageFrame);
+        catMessage.hidden = true;
+        catMessage.classList.remove('is-visible');
+        window.clearTimeout(catAppearanceTimeout);
+        catCompanion.hidden = false;
+        catCompanion.classList.add('is-sitting', 'is-appearing');
+        catAppearanceTimeout = window.setTimeout(() => {
+          catCompanion.classList.remove('is-appearing');
+        }, 900);
+        return;
+      }
+
+      const catBounds = catCompanion.getBoundingClientRect();
+      catMessage.style.left = `${catBounds.left + catBounds.width / 2}px`;
+      catMessage.style.top = `${catBounds.top + catBounds.height / 2}px`;
+      catCompanion.hidden = true;
+      catCompanion.classList.remove('is-sitting', 'is-petted', 'is-appearing');
+      window.clearTimeout(catPetTimeout);
+      window.clearTimeout(catAppearanceTimeout);
+      window.clearTimeout(catMessageTimeout);
+      window.cancelAnimationFrame(catMessageFrame);
+      catMessage.hidden = false;
+      catMessage.classList.remove('is-visible');
+      catMessageFrame = window.requestAnimationFrame(() => {
+        if (!catMessage.hidden) catMessage.classList.add('is-visible');
+      });
+      catMessageTimeout = window.setTimeout(() => {
+        catMessage.hidden = true;
+        catMessage.classList.remove('is-visible');
+      }, 1400);
+    };
+
+    catPetTarget.addEventListener('click', () => {
+      if (catCompanion.hidden) return;
+      window.clearTimeout(catPetTimeout);
+      catCompanion.classList.remove('is-petted');
+      void catCompanion.offsetWidth;
+      catCompanion.classList.add('is-petted');
+      catPetTimeout = window.setTimeout(() => {
+        catCompanion.classList.remove('is-petted');
+      }, 1100);
+    });
+
+    catToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        setCatVisible(catCompanion.hidden);
+
+        const mobileNav = document.getElementById('mobile-nav');
+        if (mobileNav && mobileNav.contains(toggle)) {
+          mobileNav.classList.add('hidden');
+          const mobileMenuButton = document.getElementById('mobile-menu-btn');
+          if (mobileMenuButton) mobileMenuButton.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+
+  const fadeTargets = document.querySelectorAll('main > section:not(#home) > div, footer > div');
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const fadeObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    fadeTargets.forEach(target => {
+      target.classList.add('scroll-fade');
+      fadeObserver.observe(target);
+    });
+  }
+
   /* -------------------------------------------------------------
      1. เมนูนำทางบนสมาร์ตโฟน (Mobile Navigation)
   ------------------------------------------------------------- */
