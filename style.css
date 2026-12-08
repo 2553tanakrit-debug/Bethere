@@ -657,6 +657,17 @@ p, span, label, input, textarea, select {
   border-color: rgba(13, 77, 50, 0.2);
 }
 
+.news-card {
+  min-height: 250px;
+}
+
+.news-card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+
 .leader-group-enter {
   animation: leader-group-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -990,6 +1001,11 @@ p, span, label, input, textarea, select {
 
 .apple-emerald-gradient {
   background: linear-gradient(145deg, #0D4D32 0%, #083321 60%, #052417 100%);
+}
+
+#board {
+  border-top-color: transparent;
+  background: linear-gradient(180deg, #F5F5F7 0%, #FFFFFF 180px);
 }
 
 #initiatives .grid > .bento-card:nth-child(1) {

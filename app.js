@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dept: 'presidium',
       class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
       quote: 'ให้การกระทำเป็นสิ่งพิสูจน์',
-      initials: 'นท',
+      initials: 'น.ท.',
       avatarBg: 'bg-emerald-950 text-white',
       bio: 'ประธานสภานักเรียนบีแดร์ 2569 ดูแลการประชุมสภาและการประสานงานกับฝ่ายบริหารโรงเรียน พร้อมเป็นตัวแทนสภานักเรียนในการเข้าร่วมกิจกรรมระดับจังหวัดและระดับประเทศ'
     },
@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dept: 'presidium',
       class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
       quote: 'ความใส่ใจเริ่มต้นจากการรับฟัง',
-      initials: 'นส',
+      initials: 'น.ส.',
       avatarBg: 'bg-emerald-900 text-emerald-100',
       bio: 'ดูแลการประสานงานตัวแทนห้องเรียน การจัดสรรงบประมาณสนับสนุนชมรม และการตรวจสอบมาตรฐานสุขอนามัยในโรงเรียน'
     },
@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dept: 'other',
       class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
       quote: '“หา 1-1 อาวีให้หมด”',
-      initials: 'ทก',
+      initials: 'ท.ก.',
       avatarBg: 'bg-teal-900 text-teal-100',
       bio: 'แชมป์เหลืองกระบี่ 2569 ไหวหมดทุกวิชา ไม่อยากโม้เท่าไหร่'
     },
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวจารุพิชญ์ อิสระพันธ์',
       role: 'เลขานุการ',
       dept: 'other',
-      initials: 'จพ',
+      initials: 'จ.พ.',
       avatarBg: 'bg-violet-900 text-violet-100'
     },
     {
@@ -360,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวภริตา ปรีชา',
       role: 'ประชาสัมพันธ์',
       dept: 'other',
-      initials: 'ภป',
+      initials: 'ภ.ป.',
       avatarBg: 'bg-pink-900 text-pink-100'
     },
     {
@@ -370,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dept: 'presidium',
       quote: 'ทุกปัญหามีทางออก หากเราไม่หยุดหาทางแก้',
       bio: 'พร้อมรับฟังความคิดเห็น ประสานงานกับเพื่อน ๆ และร่วมผลักดันแนวทางแก้ไขให้เกิดขึ้นจริง',
-      initials: 'ศพ',
+      initials: 'ศ.พ.',
       avatarBg: 'bg-emerald-900 text-emerald-100'
     },
     {
@@ -378,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวศุภสุตา รอดคุ้ม',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'ศร',
+      initials: 'ศ.ร.',
       avatarBg: 'bg-teal-900 text-teal-100'
     },
     {
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวภคมน ผนึก',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'ภผ',
+      initials: 'ภ.ผ.',
       avatarBg: 'bg-cyan-900 text-cyan-100'
     },
     {
@@ -394,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวภัทรานิษฐ์ กล่อมสุข',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'ภก',
+      initials: 'ภ.ก.',
       avatarBg: 'bg-indigo-900 text-indigo-100'
     },
     {
@@ -402,7 +402,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นายธนกฤต ถาวรไชย',
       role: 'เหรัญญิก',
       dept: 'other',
-      initials: 'ธถ',
+      initials: 'ธ.ถ.',
       avatarBg: 'bg-amber-900 text-amber-100'
     },
     {
@@ -410,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นายปริยวิทย์ รอบคอบ',
       role: 'พัสดุ',
       dept: 'other',
-      initials: 'ปร',
+      initials: 'ป.ร.',
       avatarBg: 'bg-orange-900 text-orange-100'
     },
     {
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวปุณยนุช แก้วทอง',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'ปก',
+      initials: 'ป.ก.',
       avatarBg: 'bg-fuchsia-900 text-fuchsia-100'
     },
     {
@@ -426,7 +426,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นายสรวิชญ์ หนูมาก',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'สน',
+      initials: 'ส.น.',
       avatarBg: 'bg-blue-900 text-blue-100'
     },
     {
@@ -434,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นายปานัสม์ ธรรมเจริญ',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'ปธ',
+      initials: 'ป.ธ.',
       avatarBg: 'bg-sky-900 text-sky-100'
     },
     {
@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวเปมิกา อ่าวลึกน้อย',
       role: 'กรรมการ',
       dept: 'other',
-      initials: 'ปอ',
+      initials: 'ป.อ.',
       avatarBg: 'bg-rose-900 text-rose-100'
     },
     {
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นางสาวฐนิตา เพชรลูก',
       role: 'สวัสดิการ',
       dept: 'other',
-      initials: 'ฐพ',
+      initials: 'ฐ.พ.',
       avatarBg: 'bg-lime-900 text-lime-100'
     }
   ];
@@ -565,27 +565,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const newsList = [
     {
       id: 'news-1',
-      tag: 'แถลงนโยบาย',
-      date: '8 พฤศจิกายน 2567',
-      title: 'นึกไม่ออกแล้ว',
-      desc: 'ใส่อะไรดี',
-      full: 'ไฟล์ app.js นะจ้า'
+      tag: 'วันเลือกตั้ง',
+      date: '23 ธันวาคม 2569',
+      title: 'วันเลือกตั้ง 23 ธันวาคม 2569',
+      desc: '23 ธันวาอย่าลืมมาใช้สิทธิ์เลือกตั้งกา BeThere เบอร์ 1',
+      full: '23 ธันวาอย่าลืมมาใช้สิทธิ์เลือกตั้งกา BeThere เบอร์ 1'
     },
     {
       id: 'news-2',
-      tag: 'กิจกรรมโรงเรียน',
-      date: '5 พฤศจิกายน 2567',
-      title: 'หาคนเล่นพับจีกับโก้',
-      desc: 'ว่าไง',
-      full: 'hello world'
+      tag: 'ชวนใช้สิทธิ์',
+      date: '23 ธันวาคม 2569',
+      title: 'Your Vote Matters',
+      desc: 'ไม่ว่าจะเป็นเสียงของใคร ทุกคะแนนล้วนมีความหมาย ขอเชิญชวนนักเรียนทุกคนร่วมแสดงพลังผ่านการเลือกตั้งประธานนักเรียน วันที่ 23 ธันวาคม 2569 เพราะสิทธิ์หนึ่งเสียงของคุณ คือส่วนหนึ่งของโรงเรียนเรา',
+      full: 'ไม่ว่าจะเป็นเสียงของใคร ทุกคะแนนล้วนมีความหมาย ขอเชิญชวนนักเรียนทุกคนร่วมแสดงพลังผ่านการเลือกตั้งประธานนักเรียน วันที่ 23 ธันวาคม 2569 เพราะสิทธิ์หนึ่งเสียงของคุณ คือส่วนหนึ่งของโรงเรียนเรา'
     },
     {
       id: 'news-3',
-      tag: 'ด้านวิชาการ',
-      date: '28 ตุลาคม 2567',
-      title: 'มุฮ๋า',
-      desc: 'บรรทัดที่ 194 ที่ app.js',
-      full: 'skibididopdop yes yes'
+      tag: 'นับถอยหลัง',
+      date: '23 ธันวาคม 2569',
+      title: 'นับถอยหลังวันเลือกตั้ง',
+      desc: 'ใกล้เข้ามาแล้วกับวันเลือกตั้งประธานนักเรียน ประจำปี 2569 อีกไม่นานเราจะได้รู้ว่าใครจะเป็นตัวแทนเสียงของนักเรียน อย่าลืมติดตามข่าวสารและเตรียมตัวมาใช้สิทธิ์กันนะคะ',
+      full: 'ใกล้เข้ามาแล้วกับวันเลือกตั้งประธานนักเรียน ประจำปี 2569 อีกไม่นานเราจะได้รู้ว่าใครจะเป็นตัวแทนเสียงของนักเรียน อย่าลืมติดตามข่าวสารและเตรียมตัวมาใช้สิทธิ์กันนะคะ'
     }
   ];
 
@@ -593,7 +593,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (newsGrid) {
     newsList.forEach(item => {
       const card = document.createElement('article');
-      card.className = 'bento-card p-6 flex flex-col justify-between group cursor-pointer';
+      card.className = 'bento-card news-card p-6 flex flex-col justify-between group cursor-pointer';
       card.onclick = () => window.showAppleModal(item.tag, item.title, `<p class="text-xs text-[#86868B] mb-2">${item.date}</p><p class="text-sm text-slate-700 leading-relaxed">${item.full}</p>`);
       card.innerHTML = `
         <div>
@@ -604,7 +604,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <h3 class="text-base font-bold text-[#1D1D1F] group-hover:text-emerald-900 transition-colors mt-1 mb-2 leading-snug">
             ${item.title}
           </h3>
-          <p class="text-xs text-[#86868B] leading-relaxed line-clamp-3">
+          <p class="news-card-desc text-xs text-[#86868B] leading-relaxed">
             ${item.desc}
           </p>
         </div>
