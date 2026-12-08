@@ -80,7 +80,40 @@ document.addEventListener('DOMContentLoaded', () => {
   let catMessageFrame;
   let catPetTimeout;
   let catAppearanceTimeout;
+  let catFloatTimeout;
+  let catFallTimeout;
+  let catClickResetTimeout;
+  let catPointerId = null;
+  let catPointerX = 0;
+  let catPointerY = 0;
+  let catDragOffsetX = 0;
+  let catDragOffsetY = 0;
+  let catHoldTriggered = false;
   if (catToggles.length && catCompanion && catPetTarget && catMessage) {
+    const moveCatToPointer = (clientX, clientY) => {
+      const maxLeft = Math.max(0, window.innerWidth - catCompanion.offsetWidth);
+      const maxTop = Math.max(0, window.innerHeight - catCompanion.offsetHeight);
+      const left = Math.min(maxLeft, Math.max(0, clientX - catDragOffsetX));
+      const top = Math.min(maxTop, Math.max(0, clientY - catDragOffsetY));
+      catCompanion.style.left = `${left}px`;
+      catCompanion.style.top = `${top}px`;
+      catCompanion.style.bottom = 'auto';
+    };
+
+    const stopCatFloating = resetHold => {
+      window.clearTimeout(catFloatTimeout);
+      catCompanion.classList.remove('is-floating');
+      catPointerId = null;
+      if (resetHold) catHoldTriggered = false;
+    };
+
+    const resetCatFall = () => {
+      window.clearTimeout(catFallTimeout);
+      catCompanion.classList.remove('is-falling');
+      catCompanion.style.removeProperty('--cat-fall-offset');
+      catCompanion.style.removeProperty('--cat-fall-duration');
+    };
+
     const setCatVisible = isVisible => {
       catToggles.forEach(toggle => {
         toggle.setAttribute('aria-pressed', isVisible.toString());
@@ -89,6 +122,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       if (isVisible) {
+        stopCatFloating(true);
+        resetCatFall();
+        window.clearTimeout(catClickResetTimeout);
+        catCompanion.style.left = '';
+        catCompanion.style.top = '';
+        catCompanion.style.bottom = '';
         window.clearTimeout(catMessageTimeout);
         window.cancelAnimationFrame(catMessageFrame);
         catMessage.hidden = true;
@@ -107,6 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
       catMessage.style.top = `${catBounds.top + catBounds.height / 2}px`;
       catCompanion.hidden = true;
       catCompanion.classList.remove('is-sitting', 'is-petted', 'is-appearing');
+      stopCatFloating(true);
+      resetCatFall();
+      window.clearTimeout(catClickResetTimeout);
       window.clearTimeout(catPetTimeout);
       window.clearTimeout(catAppearanceTimeout);
       window.clearTimeout(catMessageTimeout);
@@ -122,8 +164,77 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1400);
     };
 
+    catPetTarget.addEventListener('pointerdown', event => {
+      if (catCompanion.hidden || (event.pointerType === 'mouse' && event.button !== 0)) return;
+      if (catCompanion.classList.contains('is-falling')) {
+        const bounds = catCompanion.getBoundingClientRect();
+        resetCatFall();
+        catCompanion.style.top = `${bounds.top}px`;
+      }
+      window.clearTimeout(catClickResetTimeout);
+      catHoldTriggered = false;
+      catPointerId = event.pointerId;
+      catPointerX = event.clientX;
+      catPointerY = event.clientY;
+      const catBounds = catCompanion.getBoundingClientRect();
+      catDragOffsetX = Math.min(catBounds.width, Math.max(0, event.clientX - catBounds.left));
+      catDragOffsetY = Math.min(catBounds.height, Math.max(0, event.clientY - catBounds.top));
+      if (catPetTarget.setPointerCapture) catPetTarget.setPointerCapture(event.pointerId);
+      catFloatTimeout = window.setTimeout(() => {
+        if (catPointerId !== event.pointerId || catCompanion.hidden) return;
+        catHoldTriggered = true;
+        catCompanion.classList.add('is-floating');
+        moveCatToPointer(catPointerX, catPointerY);
+      }, 250);
+    });
+
+    catPetTarget.addEventListener('pointermove', event => {
+      if (catPointerId !== event.pointerId) return;
+      catPointerX = event.clientX;
+      catPointerY = event.clientY;
+      if (catHoldTriggered) moveCatToPointer(catPointerX, catPointerY);
+    });
+
+    catPetTarget.addEventListener('pointerup', event => {
+      if (catPointerId !== event.pointerId) return;
+      const bounds = catCompanion.getBoundingClientRect();
+      const landingTop = Math.max(0, window.innerHeight - catCompanion.offsetHeight - 4);
+      const fallDistance = landingTop - bounds.top;
+      stopCatFloating(false);
+      if (catHoldTriggered && fallDistance > 80) {
+        resetCatFall();
+        catCompanion.style.top = `${landingTop}px`;
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          const fallDuration = Math.min(900, Math.max(420, fallDistance * 1.1));
+          catCompanion.style.setProperty('--cat-fall-offset', `${-fallDistance}px`);
+          catCompanion.style.setProperty('--cat-fall-duration', `${fallDuration}ms`);
+          void catCompanion.offsetWidth;
+          catCompanion.classList.add('is-falling');
+          catFallTimeout = window.setTimeout(resetCatFall, fallDuration + 50);
+        }
+      }
+      if (catHoldTriggered) {
+        catClickResetTimeout = window.setTimeout(() => {
+          catHoldTriggered = false;
+        }, 0);
+      }
+    });
+
+    catPetTarget.addEventListener('pointercancel', event => {
+      if (catPointerId === event.pointerId) stopCatFloating(true);
+    });
+
+    catPetTarget.addEventListener('lostpointercapture', event => {
+      if (catPointerId === event.pointerId) stopCatFloating(true);
+    });
+
     catPetTarget.addEventListener('click', () => {
       if (catCompanion.hidden) return;
+      if (catHoldTriggered) {
+        catHoldTriggered = false;
+        window.clearTimeout(catClickResetTimeout);
+        return;
+      }
       window.clearTimeout(catPetTimeout);
       catCompanion.classList.remove('is-petted');
       void catCompanion.offsetWidth;
@@ -204,10 +315,10 @@ document.addEventListener('DOMContentLoaded', () => {
       id: 'tk',
       name: 'นางสาวนทัสนันท์ ทองมหา',
       nickname: 'ยูริ',
-      role: 'ประธานสภานักเรียน',
+      role: 'ประธาน',
       dept: 'presidium',
       class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
-      quote: '“ดีจ้า”',
+      quote: 'ให้การกระทำเป็นสิ่งพิสูจน์',
       initials: 'นท',
       avatarBg: 'bg-emerald-950 text-white',
       bio: 'ประธานสภานักเรียนบีแดร์ 2569 ดูแลการประชุมสภาและการประสานงานกับฝ่ายบริหารโรงเรียน พร้อมเป็นตัวแทนสภานักเรียนในการเข้าร่วมกิจกรรมระดับจังหวัดและระดับประเทศ'
@@ -219,7 +330,7 @@ document.addEventListener('DOMContentLoaded', () => {
       role: 'รองประธาน',
       dept: 'presidium',
       class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
-      quote: '“ดีเด้อ”',
+      quote: 'ความใส่ใจเริ่มต้นจากการรับฟัง',
       initials: 'นส',
       avatarBg: 'bg-emerald-900 text-emerald-100',
       bio: 'ดูแลการประสานงานตัวแทนห้องเรียน การจัดสรรงบประมาณสนับสนุนชมรม และการตรวจสอบมาตรฐานสุขอนามัยในโรงเรียน'
@@ -229,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
       name: 'นายนเรศ รักษายศ',
       nickname: 'ทิกเกอร์',
       role: 'กรรมการ',
-      dept: 'academic',
+      dept: 'other',
       class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
       quote: '“หา 1-1 อาวีให้หมด”',
       initials: 'ทก',
@@ -237,18 +348,115 @@ document.addEventListener('DOMContentLoaded', () => {
       bio: 'แชมป์เหลืองกระบี่ 2569 ไหวหมดทุกวิชา ไม่อยากโม้เท่าไหร่'
     },
     {
-      id: 'wv',
-      name: 'นายอภิวิชญ์ โป้ซิ้ว',
-      nickname: 'โชกุน',
+      id: 'jp',
+      name: 'นางสาวจารุพิชญ์ อิสระพันธ์',
+      role: 'เลขานุการ',
+      dept: 'other',
+      initials: 'จพ',
+      avatarBg: 'bg-violet-900 text-violet-100'
+    },
+    {
+      id: 'pt',
+      name: 'นางสาวภริตา ปรีชา',
+      role: 'ประชาสัมพันธ์',
+      dept: 'other',
+      initials: 'ภป',
+      avatarBg: 'bg-pink-900 text-pink-100'
+    },
+    {
+      id: 'sp',
+      name: 'นายศาศวัต เพ็ชรสุวรรณ',
+      role: 'รองประธาน',
+      dept: 'presidium',
+      quote: 'ทุกปัญหามีทางออก หากเราไม่หยุดหาทางแก้',
+      bio: 'พร้อมรับฟังความคิดเห็น ประสานงานกับเพื่อน ๆ และร่วมผลักดันแนวทางแก้ไขให้เกิดขึ้นจริง',
+      initials: 'ศพ',
+      avatarBg: 'bg-emerald-900 text-emerald-100'
+    },
+    {
+      id: 'sr',
+      name: 'นางสาวศุภสุตา รอดคุ้ม',
       role: 'กรรมการ',
-      dept: 'welfare',
-      class: 'ชั้นมัธยมศึกษาปีที่ 4/1',
-      quote: '“หา 1-1 ทุกตำแหน่งให้หมดทั้งโรงเรียน”',
-      initials: 'ชก',
-      avatarBg: 'bg-slate-900 text-white',
-      bio: 'ไม่พูดมากเจ็บคอ'
+      dept: 'other',
+      initials: 'ศร',
+      avatarBg: 'bg-teal-900 text-teal-100'
+    },
+    {
+      id: 'pn',
+      name: 'นางสาวภคมน ผนึก',
+      role: 'กรรมการ',
+      dept: 'other',
+      initials: 'ภผ',
+      avatarBg: 'bg-cyan-900 text-cyan-100'
+    },
+    {
+      id: 'pk',
+      name: 'นางสาวภัทรานิษฐ์ กล่อมสุข',
+      role: 'กรรมการ',
+      dept: 'other',
+      initials: 'ภก',
+      avatarBg: 'bg-indigo-900 text-indigo-100'
+    },
+    {
+      id: 'tk2',
+      name: 'นายธนกฤต ถาวรไชย',
+      role: 'เหรัญญิก',
+      dept: 'other',
+      initials: 'ธถ',
+      avatarBg: 'bg-amber-900 text-amber-100'
+    },
+    {
+      id: 'pr',
+      name: 'นายปริยวิทย์ รอบคอบ',
+      role: 'พัสดุ',
+      dept: 'other',
+      initials: 'ปร',
+      avatarBg: 'bg-orange-900 text-orange-100'
+    },
+    {
+      id: 'pk2',
+      name: 'นางสาวปุณยนุช แก้วทอง',
+      role: 'กรรมการ',
+      dept: 'other',
+      initials: 'ปก',
+      avatarBg: 'bg-fuchsia-900 text-fuchsia-100'
+    },
+    {
+      id: 'sn',
+      name: 'นายสรวิชญ์ หนูมาก',
+      role: 'กรรมการ',
+      dept: 'other',
+      initials: 'สน',
+      avatarBg: 'bg-blue-900 text-blue-100'
+    },
+    {
+      id: 'pt2',
+      name: 'นายปานัสม์ ธรรมเจริญ',
+      role: 'กรรมการ',
+      dept: 'other',
+      initials: 'ปธ',
+      avatarBg: 'bg-sky-900 text-sky-100'
+    },
+    {
+      id: 'pa',
+      name: 'นางสาวเปมิกา อ่าวลึกน้อย',
+      role: 'กรรมการ',
+      dept: 'other',
+      initials: 'ปอ',
+      avatarBg: 'bg-rose-900 text-rose-100'
+    },
+    {
+      id: 'tp',
+      name: 'นางสาวฐนิตา เพชรลูก',
+      role: 'สวัสดิการ',
+      dept: 'other',
+      initials: 'ฐพ',
+      avatarBg: 'bg-lime-900 text-lime-100'
     }
   ];
+
+  const rolePriority = ['ประธาน', 'รองประธาน', 'เลขานุการ', 'เหรัญญิก', 'ประชาสัมพันธ์', 'พัสดุ', 'สวัสดิการ', 'กรรมการ'];
+  leaders.sort((a, b) => rolePriority.indexOf(a.role) - rolePriority.indexOf(b.role));
 
   window.renderLeadersGrid = function(filter = 'all') {
     const container = document.getElementById('leaders-grid-container');
@@ -259,41 +467,77 @@ document.addEventListener('DOMContentLoaded', () => {
       ? leaders 
       : leaders.filter(l => l.dept === filter);
 
-    filtered.forEach(leader => {
-      const card = document.createElement('div');
-      card.className = 'bento-card p-6 flex flex-col justify-between group cursor-pointer';
-      card.onclick = () => window.showAppleModal(
+    const groups = [
+      { title: 'คณะบริหาร', roles: ['ประธาน', 'รองประธาน'], emphasis: 'primary' },
+      { title: 'ฝ่ายปฏิบัติงาน', roles: ['เลขานุการ', 'เหรัญญิก', 'ประชาสัมพันธ์', 'พัสดุ', 'สวัสดิการ'], emphasis: 'secondary' },
+      { title: 'คณะกรรมการ', roles: ['กรรมการ'], emphasis: 'tertiary' }
+    ];
+
+    const showLeaderProfile = leader => {
+      const profileDetails = [
+        leader.class ? `<p class="text-xs font-bold text-emerald-800 mb-1">${leader.class}</p>` : '',
+        leader.quote ? `<p class="text-sm italic text-slate-800 bg-[#F5F5F7] p-3 rounded-xl mb-3">“${leader.quote}”</p>` : '',
+        leader.bio ? `<p class="text-xs text-slate-600 leading-relaxed">${leader.bio}</p>` : ''
+      ].join('');
+      window.showAppleModal(
         leader.role,
         leader.name + (leader.nickname ? ` (${leader.nickname})` : ''),
-        `<p class="text-xs font-bold text-emerald-800 mb-1">${leader.class}</p><p class="text-sm italic text-slate-800 bg-[#F5F5F7] p-3 rounded-xl mb-3">“${leader.quote}”</p><p class="text-xs text-slate-600 leading-relaxed">${leader.bio}</p>`
+        profileDetails
       );
+    };
 
-      card.innerHTML = `
-        <div>
-          <div class="flex items-center gap-3.5 mb-4">
-            <div class="w-12 h-12 rounded-2xl ${leader.avatarBg} font-black text-sm flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform">
-              ${leader.initials}
-            </div>
-            <div>
-              <span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">
-                ${leader.class}
-              </span>
-              <h3 class="text-sm font-bold text-[#1D1D1F] group-hover:text-emerald-900 transition-colors mt-0.5 leading-tight">
-                ${leader.name}
-              </h3>
-              <p class="text-[11px] text-[#86868B]">${leader.role}</p>
-            </div>
-          </div>
-          <p class="text-xs text-[#86868B] italic line-clamp-3 bg-[#F5F5F7] p-2.5 rounded-xl border border-black/[0.03]">
-            ${leader.quote}
-          </p>
-        </div>
-        <div class="pt-4 mt-4 border-t border-black/[0.05] flex items-center justify-between text-xs font-bold text-emerald-900">
-          <span>อ่านวิสัยทัศน์ & ผลงาน</span>
-          <i data-lucide="chevron-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+    groups.forEach((group, groupIndex) => {
+      const members = filtered.filter(leader => group.roles.includes(leader.role));
+      if (!members.length) return;
+
+      const section = document.createElement('section');
+      section.className = 'space-y-3 leader-group-enter';
+      section.style.animationDelay = `${groupIndex * 70}ms`;
+      const headingClass = group.emphasis === 'primary'
+        ? 'text-base font-extrabold text-emerald-900'
+        : group.emphasis === 'secondary'
+          ? 'text-sm font-bold text-[#1D1D1F]'
+          : 'text-sm font-semibold text-[#86868B]';
+      section.innerHTML = `
+        <div class="flex items-center gap-3">
+          <h3 class="${headingClass}">${group.title}</h3>
+          <span class="text-[11px] text-[#86868B]">${members.length} คน</span>
+          <div class="h-px flex-1 bg-black/[0.08]"></div>
         </div>
       `;
-      container.appendChild(card);
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3';
+
+      members.forEach((leader, cardIndex) => {
+        const card = document.createElement('div');
+        const primary = group.emphasis === 'primary';
+        const cardStyle = primary
+          ? 'bento-card p-5 border-2 border-emerald-300 bg-emerald-50 shadow-md'
+          : group.emphasis === 'tertiary'
+            ? 'rounded-2xl border border-black/[0.05] bg-[#FAFAFA] p-3.5'
+            : 'bento-card p-3.5';
+        card.className = `${cardStyle} leader-card-motion leader-card-enter flex items-center gap-3 group cursor-pointer text-left`;
+        card.style.animationDelay = `${groupIndex * 70 + Math.min(cardIndex, 6) * 40}ms`;
+        card.onclick = () => showLeaderProfile(leader);
+
+        card.innerHTML = `
+          <div class="${primary ? 'w-12 h-12 rounded-2xl text-sm' : 'w-10 h-10 rounded-xl text-xs'} ${leader.avatarBg} font-black flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            ${leader.initials}
+          </div>
+          <div class="min-w-0 flex-1">
+            <h4 class="${primary ? 'text-base font-bold' : 'text-sm font-semibold'} text-[#1D1D1F] group-hover:text-emerald-900 transition-colors leading-tight">
+              ${leader.name}
+            </h4>
+            <p class="text-xs text-[#86868B] mt-0.5">${leader.role}</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-[#86868B] shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+        `;
+        grid.appendChild(card);
+      });
+
+      section.appendChild(grid);
+      container.appendChild(section);
     });
 
     if (window.lucide) window.lucide.createIcons();

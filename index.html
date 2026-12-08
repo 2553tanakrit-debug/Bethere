@@ -56,7 +56,7 @@
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- สไตล์ชีตเฉพาะฉบับภาษาไทย -->
-  <link rel="stylesheet" href="style.css?v=20261208-11" />
+  <link rel="stylesheet" href="style.css?v=20261208-18" />
 </head>
 <body class="bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#0D4D32] selection:text-white">
 
@@ -321,7 +321,7 @@
     <section id="board" class="py-20 bg-white border-t border-black/[0.06]">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block mb-1">
               คณะกรรมการสภานักเรียน 2569
@@ -342,17 +342,14 @@
             <button onclick="filterLeaders('presidium')" id="fl-presidium" class="fl-btn segmented-pill px-3.5 py-1.5 rounded-full hover:text-[#1D1D1F]">
               คณะบริหาร
             </button>
-            <button onclick="filterLeaders('academic')" id="fl-academic" class="fl-btn segmented-pill px-3.5 py-1.5 rounded-full hover:text-[#1D1D1F]">
-              ฝ่ายวิชาการ
-            </button>
-            <button onclick="filterLeaders('welfare')" id="fl-welfare" class="fl-btn segmented-pill px-3.5 py-1.5 rounded-full hover:text-[#1D1D1F]">
-              ฝ่ายสวัสดิการ
+            <button onclick="filterLeaders('other')" id="fl-other" class="fl-btn segmented-pill px-3.5 py-1.5 rounded-full hover:text-[#1D1D1F]">
+              กรรมการและฝ่ายสนับสนุน
             </button>
           </div>
         </div>
 
         <!-- รายชื่อคณะกรรมการสภา (แสดงผลผ่าน JavaScript) -->
-        <div id="leaders-grid-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div id="leaders-grid-container" class="flex flex-col gap-7 max-h-[60vh] overflow-y-auto pr-2">
           <!-- โหลดข้อมูลจาก app.js -->
         </div>
 
@@ -853,6 +850,14 @@
           <path class="cat-inner-ear" d="M73 36 L75 30 L84 41 Z M124 41 L133 31 L132 48 Z" />
           <path class="cat-whiskers" d="M81 69 L66 65 M81 74 L65 76 M119 69 L134 65 M119 74 L135 76" />
           <path class="cat-closed-eyes" d="M83 61 Q88 67 93 61 M107 61 Q112 67 117 61" />
+          <g class="cat-surprised-face">
+            <circle cx="88" cy="61" r="4.5" fill="#FFFFFF" stroke="#526170" stroke-width="1.6" />
+            <circle cx="112" cy="61" r="4.5" fill="#FFFFFF" stroke="#526170" stroke-width="1.6" />
+            <circle cx="89" cy="62" r="1.7" fill="#526170" />
+            <circle cx="111" cy="62" r="1.7" fill="#526170" />
+            <ellipse cx="100" cy="77" rx="2.8" ry="3.6" fill="#526170" />
+            <ellipse cx="100" cy="78" rx="1.2" ry="1.8" fill="#E99BAD" />
+          </g>
           <path class="cat-smile" d="M100 68 Q97 73 93 71 M100 68 Q103 73 107 71" />
           <path class="cat-nose" d="M97 65 Q100 62 103 65 L100 68 Z" />
           <circle class="cat-cheek" cx="82" cy="71" r="4" />
@@ -870,7 +875,7 @@
         <path class="cat-sit-leg" d="M56 122 Q68 117 78 126 M108 126 Q119 117 127 122" />
       </g>
     </svg>
-    <button type="button" id="cat-pet-target" class="cat-pet-target" aria-label="ลูบหัวแมว" title="ลูบหัวแมว"></button>
+    <button type="button" id="cat-pet-target" class="cat-pet-target" aria-label="กดค้างที่คอแมวเพื่อยกและลาก" title="กดค้างที่คอแมวเพื่อยกและลาก"></button>
   </div>
   <div id="cat-message" class="cat-message" role="status" aria-live="polite" hidden>bethere</div>
   <audio id="site-music" src="audio/Be.mp3" loop preload="none"></audio>
